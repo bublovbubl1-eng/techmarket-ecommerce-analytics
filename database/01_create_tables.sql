@@ -1,6 +1,4 @@
--- TechMarket Ecommerce Analytics
--- Run this first in a dedicated database named techmarket_analytics.
--- Re-running drops and recreates this project schema, including its data.
+
 DROP SCHEMA IF EXISTS techmarket CASCADE;
 CREATE SCHEMA techmarket;
 SET search_path TO techmarket, public;
