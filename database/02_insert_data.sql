@@ -1,4 +1,4 @@
--- Deterministic synthetic dataset. Run after 01_create_tables.sql.
+
 SET search_path TO techmarket, public;
 
 INSERT INTO categories (category_name, description) VALUES
