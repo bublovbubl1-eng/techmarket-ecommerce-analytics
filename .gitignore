@@ -1,0 +1,14 @@
+# Local credentials and secrets
+.env
+.env.*
+!.env.example
+pgpass.conf
+*.pem
+*.key
+
+# Temporary and operating-system files
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+Desktop.ini
