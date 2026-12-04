@@ -1,4 +1,4 @@
--- Add relational integrity and business rules after loading the seed data.
+
 SET search_path TO techmarket, public;
 
 ALTER TABLE customers ALTER COLUMN full_name SET NOT NULL;
