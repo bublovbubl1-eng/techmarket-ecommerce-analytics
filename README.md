@@ -1,30 +1,32 @@
 # TechMarket Ecommerce Analytics
 
-A PostgreSQL project for analyzing a fictional consumer-electronics store. The database covers customers, products, categories, orders, order lines, payments, reviews, and inventory movements.
+Kazakh тіліне аударма (PostgreSQL жобасы: жалған электроника дүкенін талдау). Дерекқор тұтынушыларды, өнімдерді, санаттарды, тапсырыстарды, тапсырыс жолдарын, төлемдерді, пікірлерді және қойма қозғалыстарын қамтиды.
 
-## Project structure
+## Жоба құрылымы
 
-- docs/ - project brief, database guide, ERD image, and final report.
-- database/ - table creation, synthetic seed data, and integrity constraints.
-- queries/ - basic selection, filtering, aggregation, joins, DML demo, and business analysis.
-- results/query_results/ - CSV snapshots produced from the included business queries.
-- results/analysis_summary.md - findings from the reproducible synthetic dataset.
-- presentation/final_presentation.pdf - 8-slide Kazakh-language presentation; schema identifiers and SQL keywords retain their original spelling.
+- docs/ — жоба сипаттамасы, дерекқор нұсқаулығы, ERD суреті және қорытынды есеп.
+- database/ — кестелерді құру, синтетикалық деректер және тұтастық шектеулері.
+- queries/ — негізгі таңдау, сүзу, агрегаттау, біріктіру (join), DML демонстрациясы және бизнес-талдау.
+- results/query_results/ — енгізілген бизнес-сұраулардан алынған CSV үлгілері.
+- results/analysis_summary.md — қайталанатын синтетикалық деректер жиынтығы бойынша тұжырымдар.
+- presentation/final_presentation.pdf — қазақ тіліндегі 8 слайдтық презентация; схема идентификаторлары мен SQL кілт сөздері бастапқы жазылуын сақтайды.
 
-## Run in pgAdmin 4
+## pgAdmin 4 бағдарламасында іске қосу
 
-1. Create a database named techmarket_analytics.
-2. Open Query Tool connected to that database.
-3. Run the database scripts in order:
+1. techmarket_analytics деп аталатын дерекқор жасаңыз.
+2. Осы дерекқорға қосылған Query Tool құралын ашыңыз.
+3. Дерекқор скриптерін төмендегі ретпен іске қосыңыз:
    - database/01_create_tables.sql
    - database/02_insert_data.sql
    - database/03_constraints.sql
-4. Run query files from queries/ as needed. The SQL targets the techmarket schema.
+4. Қажет болған жағдайда queries/ қалтасындағы сұрау файлдарын іске қосыңыз. SQL techmarket схемасына бағытталған.
 
-01_create_tables.sql drops and recreates the techmarket schema. Running it again removes the schema's current data. Run 02_insert_data.sql once after schema creation; repeating it without resetting the schema causes duplicate data. 05_case_update_delete.sql ends with ROLLBACK, so its demonstration changes are undone.
+01_create_tables.sql techmarket схемасын жояды және қайта жасайды. Оны қайта іске қосу схемадағы ағымдағы деректердің барлығын өшіреді. 02_insert_data.sql файлын схема жасалғаннан кейін бір рет қана іске қосыңыз; схеманы қайта жасамай қайталасаңыз, деректер қосарланады. 05_case_update_delete.sql ROLLBACK командасымен аяқталады, сондықтан оның демонстрациялық өзгерістері болдырылмайды (кері қайтарылады).
 
-## Dataset
+## Деректер жиыны
 
-The seed data is generated for coursework and does not describe a real retailer. It includes 200 customers, 8 categories, 64 products, 400 orders, 800 order lines, 320 payment records, 150 reviews, and 200 inventory movements. The sample period is 2025.
+Бастапқы деректер оқу жұмысы үшін жасалған және нақты бөлшек сауда компаниясын сипаттамайды. Ол 200 тұтынушыны, 8 санатты, 64 өнімді, 400 тапсырысты, 800 тапсырыс жолын, 320 ...
+
+Ескерту: түпнұсқа мәтін "320" сөзінен кейін үзіліп қалған, сондықтан аударма да сол жерде аяқталады. Мәтіннің қалған бөлігін жіберсеңіз, аударуды жалғастырамын.payment records, 150 reviews, and 200 inventory movements. The sample period is 2025.
 
 All monetary values are illustrative KZT. The business analysis distinguishes gross value of non-cancelled order lines (GMV) from completed payment amounts.
